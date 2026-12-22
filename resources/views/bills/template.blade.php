@@ -477,6 +477,19 @@
                     </div>
                 </td>
                 <td class="qr-cell" style="vertical-align: middle;">
+                    {{-- [E-INVOICE QR DISABLED - Disember 2026]
+                         To reopen the QR E-Invoice later:
+                         1. Remove or comment out the "Makluman" notice div below.
+                         2. Uncomment the original QR code block right underneath it.
+                         3. Remove or comment out the early returns in app/Http/Controllers/Api/eFormController.php (store & checkStatus). --}}
+                    <div style="font-size: 8.5px; line-height: 1.3; text-align: left; padding: 4px 6px;">
+                        <div style="font-weight: bold; margin-bottom: 3px;">Makluman:</div>
+                        <div>
+                            Bermula Disember 2026, QR untuk E-INVOICE <strong>dimansuhkan / dibatalkan</strong>. Kami tidak lagi menghantar e-Invoice via WhatsApp/e-mel dan pelanggan hanya menerima <strong>CASH BILL</strong> seperti biasa sahaja. Terima kasih.
+                        </div>
+                    </div>
+
+                    {{-- ORIGINAL QR CODE (kept as backup - uncomment to restore):
                     @php
                         // Generate QR code with URL for E-Invoice using Endroid QR Code
                         $qrData = url('https://einvoice.tungmaexpress.com.my') . '?' . http_build_query([
@@ -509,6 +522,7 @@
                         Scan for E-Invoice
                     </div>
                     <div style="font-size: 7px; font-weight: bold; margin-top: 3px; text-transform: uppercase;">Submit within 3 days</div>
+                    --}}
                 </td>
             </tr>
             <tr>

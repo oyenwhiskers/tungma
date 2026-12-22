@@ -45,6 +45,16 @@ class eFormController extends Controller
      */
     public function store(Request $request)
     {
+        // [E-INVOICE QR DISABLED - Disember 2026]
+        // Original eForm submission code is kept intact below.
+        // To reopen QR E-Invoice later:
+        // 1. Remove or comment out this return block (and the one in checkStatus() below).
+        // 2. Uncomment the QR code block in resources/views/bills/template.blade.php.
+        return response()->json([
+            'success' => false,
+            'message' => 'Makluman: Bermula Disember 2026, QR untuk E-INVOICE dimansuhkan / dibatalkan. Kami tidak lagi menghantar e-Invoice via WhatsApp/e-mel dan pelanggan hanya menerima CASH BILL seperti biasa sahaja. Terima kasih.'
+        ], 422);
+
         $validated = $request->validate([
             'date_time' => 'required|date',
             'bill_id' => 'required|exists:bills,id',
@@ -160,6 +170,14 @@ class eFormController extends Controller
      */
     public function checkStatus($bill_id)
     {
+        // [E-INVOICE QR DISABLED - Disember 2026]
+        // Original checkStatus code is kept intact below.
+        // To reopen QR E-Invoice later: remove or comment out this return block.
+        return response()->json([
+            'submitted' => true,
+            'message' => 'Makluman: Bermula Disember 2026, QR untuk E-INVOICE dimansuhkan / dibatalkan. Kami tidak lagi menghantar e-Invoice via WhatsApp/e-mel dan pelanggan hanya menerima CASH BILL seperti biasa sahaja. Terima kasih.'
+        ], 200);
+
         $existing = \App\Models\ECustomer::where('bill_id', $bill_id)->first();
         return response()->json([
             'submitted' => (bool)$existing,
