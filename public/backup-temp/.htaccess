@@ -1,0 +1,8 @@
+# Prevent directory listing
+Options -Indexes
+
+# Force attachment download while preserving LiteSpeed native ETag and Range handling
+<IfModule mod_headers.c>
+    Header set Content-Disposition "attachment"
+    Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

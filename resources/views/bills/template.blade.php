@@ -393,7 +393,7 @@
                 </td>
                 <td class="data-content" style="text-align: center; vertical-align: middle; padding: 4px 2px;">
                     <div style="font-size: 11px; font-weight: bold; margin-bottom: 2px;">DATE: {{ $bill->date ? $bill->date->format('d/m/Y') : '16/12/2025' }}</div>
-                    <div style="font-size: 11px; font-weight: bold; margin-bottom: 2px;">TIME FROM SDK: {{ $bill->busDeparture->departure_time ?? '7:00 AM' }}</div>
+                    <div style="font-size: 11px; font-weight: bold; margin-bottom: 2px;">TIME FROM {{ strtoupper($bill->fromCompany->based_in ?? $bill->company->based_in ?? 'SDK') }}: {{ $bill->busDeparture ? \Carbon\Carbon::parse($bill->busDeparture->departure_time)->format('h:i A') : ($bill->busDeparture->departure_time ?? '7:00 AM') }}</div>
                     <div style="font-size: 9px; font-weight: bold; line-height: 1.25;">
                         ESTIMATED TO ARRIVE IN 7 HOURS
                         <span style="font-weight: normal; font-size: 7.5px; display: block; margin-top: 1px;">(BUSINESS HOUR: 7.00am - 7.30pm)</span>

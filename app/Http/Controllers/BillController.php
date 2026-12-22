@@ -666,7 +666,7 @@ class BillController extends Controller
         }
 
         // Load relationships
-        $bill->load('company', 'courierPolicy', 'fromCompany', 'toCompany');
+        $bill->load('company', 'courierPolicy', 'fromCompany', 'toCompany', 'busDeparture');
 
         // Parse JSON fields
         $sstDetails = null;
@@ -711,7 +711,7 @@ class BillController extends Controller
             abort(403, 'You can only view bills from your company');
         }
 
-        $bill->load('company', 'courierPolicy', 'fromCompany', 'toCompany');
+        $bill->load('company', 'courierPolicy', 'fromCompany', 'toCompany', 'busDeparture');
         return view('bills.view-template', compact('bill'));
     }
 }
