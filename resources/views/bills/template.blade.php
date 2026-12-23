@@ -1,11 +1,11 @@
 @if(!isset($omitLayout) || !$omitLayout)
-    <!DOCTYPE html>
-    <html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 
-    <head>
-        <meta charset="UTF-8">
-        <title>Bill {{ $bill->bill_code }}</title>
-@endif
+<head>
+    <meta charset="UTF-8">
+    <title>Bill {{ $bill->bill_code }}</title>
+    @endif
     <style>
         @page {
             margin: 10px;
@@ -13,14 +13,14 @@
 
         @font-face {
             font-family: 'Noto Sans SC';
-            src: url('{{ $isPdf ? public_path('fonts/static/NotoSansSC-Regular.ttf') : asset('fonts/static/NotoSansSC-Regular.ttf') }}') format('truetype');
+            src: url('{{ $isPdf ? public_path(' fonts/static/NotoSansSC-Regular.ttf') : asset(' fonts/static/NotoSansSC-Regular.ttf') }}') format('truetype');
             font-weight: normal;
             font-style: normal;
         }
 
         @font-face {
             font-family: 'Noto Sans SC';
-            src: url('{{ $isPdf ? public_path('fonts/static/NotoSansSC-Bold.ttf') : asset('fonts/static/NotoSansSC-Bold.ttf') }}') format('truetype');
+            src: url('{{ $isPdf ? public_path(' fonts/static/NotoSansSC-Bold.ttf') : asset(' fonts/static/NotoSansSC-Bold.ttf') }}') format('truetype');
             font-weight: bold;
             font-style: normal;
         }
@@ -289,9 +289,9 @@
         }
     </style>
     @if(!isset($omitLayout) || !$omitLayout)
-        </head>
+</head>
 
-        <body>
+<body>
     @endif
 
     <div class="cutting-line"></div>
@@ -304,11 +304,11 @@
                             style="font-size: 10px;">({{ $bill->company->registration_number }})</span></div>
                     <div style="font-size: 8px; line-height: 1.0;">
                         @php
-                            $addressWords = preg_split('/\s+/', $bill->company->address ?? '');
-                            $firstLine = implode(' ', array_slice($addressWords, 0, 5));
-                            $secondLine = implode(' ', array_slice($addressWords, 5, 5));
-                            $thirdLine = implode(' ', array_slice($addressWords, 10, 5));
-                            $remainingLine = implode(' ', array_slice($addressWords, 15, 5));
+                        $addressWords = preg_split('/\s+/', $bill->company->address ?? '');
+                        $firstLine = implode(' ', array_slice($addressWords, 0, 5));
+                        $secondLine = implode(' ', array_slice($addressWords, 5, 5));
+                        $thirdLine = implode(' ', array_slice($addressWords, 10, 5));
+                        $remainingLine = implode(' ', array_slice($addressWords, 15, 5));
                         @endphp
                         {{ $firstLine }} {{ $secondLine }} {{ $thirdLine }} {{ $remainingLine }}<br>
                         SDK COURIER TEL: 089-228904 | K.K. TEL: 012-8832277, 016-5839239<br>
@@ -318,14 +318,14 @@
                 </td>
                 <td class="logo-section">
                     @php
-                        $logoPath = public_path('images/logo-monotone.png');
-                        if (!file_exists($logoPath)) {
-                            $logoPath = public_path('images/logo.png');
-                        }
-                        $logoBase64 = '';
-                        if (file_exists($logoPath)) {
-                            $logoBase64 = base64_encode(file_get_contents($logoPath));
-                        }
+                    $logoPath = public_path('images/logo-monotone.png');
+                    if (!file_exists($logoPath)) {
+                    $logoPath = public_path('images/logo.png');
+                    }
+                    $logoBase64 = '';
+                    if (file_exists($logoPath)) {
+                    $logoBase64 = base64_encode(file_get_contents($logoPath));
+                    }
                     @endphp
                     <img src="data:image/png;base64,{{ $logoBase64 }}" style="width: 85px; margin-top: -10px; margin-bottom: 2px;">
                     <div style="font-size: 18px; font-weight: bold; letter-spacing: 2px;">東 馬 快 車
@@ -408,26 +408,26 @@
                     <div style="min-height: 38mm; height: auto; overflow: visible; display: flex; flex-direction: column;">
                         <div style="flex-grow: 1;">
                             <table style="width: 100%; border: none; font-size: 11.5px; margin-bottom: 2px; line-height: 1.1;">
-                        <tr>
-                            <td style="border: none; border-bottom: 1px solid #000; padding: 0 0 2px 0; font-weight: bold; width: 10%;">Item</td>
-                            <td style="border: none; border-bottom: 1px solid #000; padding: 0 0 2px 0; font-weight: bold; width: 30%;">Description</td>
-                            <td style="border: none; border-bottom: 1px solid #000; padding: 0 0 2px 0; font-weight: bold; width: 10%;">Qty</td>
-                            <td style="border: none; border-bottom: 1px solid #000; padding: 0 0 2px 0; font-weight: bold; text-align: right; width: 15%;">U/price</td>
-                            <td style="border: none; border-bottom: 1px solid #000; padding: 0 0 2px 0; font-weight: bold; text-align: right; width: 15%;">Total Tax</td>
-                            <td style="border: none; border-bottom: 1px solid #000; padding: 0 0 2px 0; font-weight: bold; text-align: right; width: 20%;">Total (RM)</td>
-                        </tr>
-                        @php
-                            $descArr = json_decode($bill->description, true);
-                            $total = $bill->amount;
-                        @endphp
-                        @if(is_array($descArr))
-                            @foreach($descArr as $index => $item)
-                                @php 
-                                    $itemPriceIncl = $item['price'] ?? 0;
-                                    $itemTotalIncl = ($item['quantity'] ?? 0) * $itemPriceIncl;
-                                    $itemTotalExcl = round($itemTotalIncl / 1.06, 2);
-                                    $itemTax = $itemTotalIncl - $itemTotalExcl;
-                                    $itemPriceExcl = round($itemPriceIncl / 1.06, 2);
+                                <tr>
+                                    <td style="border: none; border-bottom: 1px solid #000; padding: 0 0 2px 0; font-weight: bold; width: 10%;">Item</td>
+                                    <td style="border: none; border-bottom: 1px solid #000; padding: 0 0 2px 0; font-weight: bold; width: 30%;">Description</td>
+                                    <td style="border: none; border-bottom: 1px solid #000; padding: 0 0 2px 0; font-weight: bold; width: 10%;">Qty</td>
+                                    <td style="border: none; border-bottom: 1px solid #000; padding: 0 0 2px 0; font-weight: bold; text-align: right; width: 15%;">U/price</td>
+                                    <td style="border: none; border-bottom: 1px solid #000; padding: 0 0 2px 0; font-weight: bold; text-align: right; width: 15%;">Total Tax</td>
+                                    <td style="border: none; border-bottom: 1px solid #000; padding: 0 0 2px 0; font-weight: bold; text-align: right; width: 20%;">Total (RM)</td>
+                                </tr>
+                                @php
+                                $descArr = json_decode($bill->description, true);
+                                $total = $bill->amount;
+                                @endphp
+                                @if(is_array($descArr))
+                                @foreach($descArr as $index => $item)
+                                @php
+                                $itemPriceIncl = $item['price'] ?? 0;
+                                $itemTotalIncl = ($item['quantity'] ?? 0) * $itemPriceIncl;
+                                $itemTotalExcl = round($itemTotalIncl / 1.06, 2);
+                                $itemTax = $itemTotalIncl - $itemTotalExcl;
+                                $itemPriceExcl = round($itemPriceIncl / 1.06, 2);
                                 @endphp
                                 <tr>
                                     <td style="border: none; padding: 1px 0;">{{ $index + 1 }}</td>
@@ -437,42 +437,42 @@
                                     <td style="border: none; padding: 1px 0; text-align: right;">{{ number_format($itemTax, 2) }}</td>
                                     <td style="border: none; padding: 1px 0; text-align: right;">{{ number_format($itemTotalIncl, 2) }}</td>
                                 </tr>
-                            @endforeach
-                        @else
-                            @php
+                                @endforeach
+                                @else
+                                @php
                                 $excludingTax = round($total / 1.06, 2);
                                 $taxAmount = $total - $excludingTax;
-                            @endphp
-                            <tr>
-                                <td style="border: none; padding: 1px 0;">1</td>
-                                <td style="border: none; padding: 1px 0; font-weight: bold;">{{ $bill->description }}</td>
-                                <td style="border: none; padding: 1px 0;">1</td>
-                                <td style="border: none; padding: 1px 0; text-align: right;">{{ number_format($total, 2) }}</td>
-                                <td style="border: none; padding: 1px 0; text-align: right;">{{ number_format($taxAmount, 2) }}</td>
-                                <td style="border: none; padding: 1px 0; text-align: right;">{{ number_format($total, 2) }}</td>
-                            </tr>
-                        @endif
-                    </table>
+                                @endphp
+                                <tr>
+                                    <td style="border: none; padding: 1px 0;">1</td>
+                                    <td style="border: none; padding: 1px 0; font-weight: bold;">{{ $bill->description }}</td>
+                                    <td style="border: none; padding: 1px 0;">1</td>
+                                    <td style="border: none; padding: 1px 0; text-align: right;">{{ number_format($total, 2) }}</td>
+                                    <td style="border: none; padding: 1px 0; text-align: right;">{{ number_format($taxAmount, 2) }}</td>
+                                    <td style="border: none; padding: 1px 0; text-align: right;">{{ number_format($total, 2) }}</td>
+                                </tr>
+                                @endif
+                            </table>
                         </div>
                         <div style="text-align: right;">
-                    <table align="right" style="margin-left: auto; margin-right: 0; width: auto; border-collapse: separate; border-spacing: 0 3px; font-size: 10.5px; font-weight: bold; margin-top: 1px; line-height: 1.1;">
-                        @php
-                            $excludingTax = round($total / 1.06, 2);
-                            $taxAmount = $total - $excludingTax;
-                        @endphp
-                        <tr>
-                            <td style="border: none; text-align: right; padding: 2px 8px 2px 0; vertical-align: middle; white-space: nowrap;">Sub Total (RM)</td>
-                            <td style="border: 1px solid #000; text-align: right; padding: 2px 8px; width: 85px; vertical-align: middle;">{{ number_format($excludingTax, 2) }}</td>
-                        </tr>
-                        <tr>
-                            <td style="border: none; text-align: right; padding: 2px 8px 2px 0; vertical-align: middle; white-space: nowrap;">Inclusive Service Tax @ 6% on (RM {{ number_format($excludingTax, 2) }})</td>
-                            <td style="border: 1px solid #000; text-align: right; padding: 2px 8px; width: 85px; vertical-align: middle;">{{ number_format($taxAmount, 2) }}</td>
-                        </tr>
-                        <tr>
-                            <td style="border: none; text-align: right; padding: 2px 8px 2px 0; vertical-align: middle; white-space: nowrap;">Final Total (RM)</td>
-                            <td style="border: 1px solid #000; text-align: right; padding: 2px 8px; width: 85px; vertical-align: middle;">{{ number_format($total, 2) }}</td>
-                        </tr>
-                    </table>
+                            <table align="right" style="margin-left: auto; margin-right: 0; width: auto; border-collapse: separate; border-spacing: 0 3px; font-size: 10.5px; font-weight: bold; margin-top: 1px; line-height: 1.1;">
+                                @php
+                                $excludingTax = round($total / 1.06, 2);
+                                $taxAmount = $total - $excludingTax;
+                                @endphp
+                                <tr>
+                                    <td style="border: none; text-align: right; padding: 2px 8px 2px 0; vertical-align: middle; white-space: nowrap;">Sub Total (RM)</td>
+                                    <td style="border: 1px solid #000; text-align: right; padding: 2px 8px; width: 85px; vertical-align: middle;">{{ number_format($excludingTax, 2) }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="border: none; text-align: right; padding: 2px 8px 2px 0; vertical-align: middle; white-space: nowrap;">Inclusive Service Tax @ 6% on (RM {{ number_format($excludingTax, 2) }})</td>
+                                    <td style="border: 1px solid #000; text-align: right; padding: 2px 8px; width: 85px; vertical-align: middle;">{{ number_format($taxAmount, 2) }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="border: none; text-align: right; padding: 2px 8px 2px 0; vertical-align: middle; white-space: nowrap;">Final Total (RM)</td>
+                                    <td style="border: 1px solid #000; text-align: right; padding: 2px 8px; width: 85px; vertical-align: middle;">{{ number_format($total, 2) }}</td>
+                                </tr>
+                            </table>
                         </div>
                     </div>
                 </td>
@@ -484,8 +484,11 @@
                          3. Remove or comment out the early returns in app/Http/Controllers/Api/eFormController.php (store & checkStatus). --}}
                     <div style="font-size: 8.5px; line-height: 1.3; text-align: left; padding: 4px 6px;">
                         <div style="font-weight: bold; margin-bottom: 3px;">Makluman:</div>
+                        <div style="margin-bottom: 3px;">
+                            Syarikat kami dikecualikan daripada pelaksanaan e-Invois LHDN di bawah Garis Panduan Umum v4.8. Oleh itu, kod QR untuk e-Invois telah <strong>dimansuhkan / dibatalkan</strong>.
+                        </div>
                         <div>
-                            Bermula Disember 2026, QR untuk E-INVOICE <strong>dimansuhkan / dibatalkan</strong>. Kami tidak lagi menghantar e-Invoice via WhatsApp/e-mel dan pelanggan hanya menerima <strong>CASH BILL</strong> seperti biasa sahaja. Terima kasih.
+                            Bermula Disember 2026, <strong>bil tunai</strong> ini adalah sah dan memadai sebagai bukti pembelian anda. Terima kasih.
                         </div>
                     </div>
 
@@ -532,10 +535,10 @@
                             <td class="policy-left" style="border: none; padding: 0 5px; width: 50%; vertical-align: top;">
                                 <div class="policy-box" style="font-size: 7px; line-height: 1.1;">
                                     @php
-                                        $policySnapshot = $bill->policy_snapshot;
-                                        if (is_string($policySnapshot)) {
-                                            $policySnapshot = json_decode($policySnapshot, true);
-                                        }
+                                    $policySnapshot = $bill->policy_snapshot;
+                                    if (is_string($policySnapshot)) {
+                                    $policySnapshot = json_decode($policySnapshot, true);
+                                    }
                                     @endphp
                                     {{ $policySnapshot['description'] ?? '' }}
                                 </div>
@@ -556,8 +559,8 @@
             </tr>
         </table>
     </div>
-@if(!isset($omitLayout) || !$omitLayout)
-        </body>
+    @if(!isset($omitLayout) || !$omitLayout)
+</body>
 
-        </html>
-    @endif
+</html>
+@endif
